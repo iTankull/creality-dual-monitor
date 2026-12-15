@@ -2,10 +2,10 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.request import Request, urlopen
 from urllib.error import URLError, HTTPError
 from pathlib import Path
-import json, os, subprocess, sys
+import json, subprocess, sys
+from version import VERSION as APP_VERSION
 
 BASE = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
-APP_VERSION = os.environ.get("CDM_VERSION", "6.0.0").lstrip("v")
 APP_EXE = Path(sys.executable).resolve()
 UPDATER = APP_EXE.with_name("CrealityDualMonitorUpdater.exe") if getattr(sys, "frozen", False) else Path(__file__).resolve().parent / "dist" / "CrealityDualMonitorUpdater.exe"
 PRINTERS = {
