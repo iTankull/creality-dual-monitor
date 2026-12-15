@@ -77,6 +77,7 @@ class PrinterMonitor:
         self.connected = False
         self.last_seen = None
         self.last_event_state = None
+        self.was_connected = False
         self.ws = None
         self.thread = threading.Thread(target=self._run, daemon=True, name=f"CrealityWS-{key}")
         self.thread.start()
@@ -89,11 +90,16 @@ class PrinterMonitor:
         with self.lock:
             self.connected = True
             self.last_seen = datetime.now(timezone.utc).isoformat()
+        self.was_connected = True
         self._emit("connected")
-        try:
-            ws.send(json.dumps({"method": "get", "params": {"printStatus": 1}}))
-        except Exception:
-            pass
+        def poll():
+            while self.ws is ws and ws.keep_running:
+                try:
+                    ws.send(json.dumps({"method": "get", "params": {"printStatus": 1}}))
+                except Exception:
+                    break
+                time.sleep(5)
+        threading.Thread(target=poll, daemon=True, name=f"CrealityPoll-{self.key}").start()
 
     def _on_message(self, ws, message):
         if message == "ok":
@@ -118,7 +124,8 @@ class PrinterMonitor:
         state = number(first(snapshot, "state", "printStatus"))
         device_state = number(first(snapshot, "deviceState"))
         current = "offline" if device_state == -1 else state
-        if current in (2, 3, 4) and current != self.last_event_state:
+        previous = self.last_event_state
+        if current in (2, 3, 4) and previous in (1, 5, 6, 8):
             self._emit({2: "completed", 3: "failed", 4: "cancelled"}[current], first(snapshot, "printFileName", "printName") or "")
         self.last_event_state = current
 
@@ -128,7 +135,9 @@ class PrinterMonitor:
     def _on_close(self, ws, code, reason):
         with self.lock:
             self.connected = False
-        self._emit("disconnected")
+        if self.was_connected:
+            self._emit("disconnected")
+            self.was_connected = False
 
     def _run(self):
         delay = 1
