@@ -1,36 +1,33 @@
 # Creality Dual Monitor
 
-Aplicativo local para acompanhar simultaneamente as câmeras da Creality Ender 3 V3 KE e K1C no Windows.
+Aplicativo local para acompanhar simultaneamente as câmeras e a telemetria da Creality Ender 3 V3 KE e K1C no Windows.
 
-## Versão 6
+## Versão 7.0.0
 
-- Painel web local com as duas câmeras lado a lado.
-- Aplicativo na bandeja do Windows, com inicialização automática.
-- Atualização iniciada pelo painel ou pelo menu da bandeja.
-- Consulta de Releases públicas do GitHub.
-- Verificação SHA-256 do pacote baixado.
-- Substituição dos executáveis com backup e recuperação em caso de falha.
+- Mantém as duas câmeras lado a lado com proxy local.
+- Monitora temperaturas do bico e da mesa.
+- Exibe status, nome do arquivo, progresso e tempos reportados pelo firmware.
+- Indica conexão individual de cada impressora.
+- Mostra um comparativo das duas máquinas.
+- Envia notificações do Windows para conclusão, falha, cancelamento e perda de conexão.
+- Mantém o ícone na bandeja e o atualizador do GitHub.
 
-## Instalação da primeira versão com atualizador
+## Compatibilidade e comunicação
 
-A instalação v5 não contém o atualizador. Para migrar para v6 pela primeira vez, publique a primeira Release e use o instalador incluído nela:
+O firmware original Creality OS utiliza uma conexão WebSocket local na porta 9999 para telemetria. A implementação usa esse canal e não exige root nem conta Creality Cloud. O protocolo é não documentado formalmente e pode variar entre versões de firmware; valide os campos recebidos na sua rede antes de confiar nos valores.
+
+O tempo restante é exibido somente quando reportado pela impressora. O aplicativo não calcula ETA a partir da porcentagem de progresso.
+
+## Publicar a v7
 
 1. Abra **Actions** neste repositório.
-2. Selecione **Build and publish Windows release** e clique em **Run workflow**.
-3. Informe a versão `v6.0.0`.
-4. Quando o workflow terminar, abra **Releases** e baixe `CrealityDualMonitor-Windows.zip`.
-5. Extraia o ZIP e execute `INSTALAR-V6.bat`.
+2. Execute **Build and publish Windows release**.
+3. Informe a versão `v7.0.0`.
+4. Aguarde a compilação e abra **Releases**.
+5. O aplicativo v6 instalado detectará a v7 pelo botão **Verificar atualizações**.
 
-Depois dessa migração inicial, as próximas versões poderão ser instaladas pelo botão **Verificar atualizações** do painel.
-
-## Publicar uma versão nova
-
-Execute o workflow **Build and publish Windows release** e informe a próxima versão (por exemplo, `v6.0.1`). O workflow compila os dois executáveis, cria o pacote Windows, calcula o SHA-256 e publica uma GitHub Release.
-
-Também é possível publicar por uma tag Git `vX.Y.Z`.
+O atualizador existente foi preservado. A v7 substitui apenas os executáveis do aplicativo e do atualizador conforme o pacote publicado.
 
 ## Desenvolvimento local
 
-Em Windows 10/11 com Python 3, execute `COMPILAR-E-INSTALAR.bat`. O processo compila o aplicativo e o atualizador usando PyInstaller.
-
-Leia `LEIA-ME.txt` para mais detalhes.
+Em Windows 10/11 com Python 3, execute `COMPILAR-E-INSTALAR.bat`. Dependências estão em `requirements-build.txt`.
