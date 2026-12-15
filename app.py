@@ -1,10 +1,10 @@
-import os, threading, time, webbrowser, urllib.request, sys
+import threading, time, webbrowser, urllib.request, sys
 from pathlib import Path
 import pystray
 from PIL import Image, ImageDraw
 from server import create_server
+from version import VERSION as APP_VERSION
 
-APP_VERSION = os.environ.get("CDM_VERSION", "6.0.0").lstrip("v")
 URL = "http://127.0.0.1:8765/"
 APP_DIR = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parent
 UPDATER = APP_DIR / "CrealityDualMonitorUpdater.exe"
