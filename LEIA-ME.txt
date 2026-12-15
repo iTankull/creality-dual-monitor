@@ -1,33 +1,28 @@
-CREALITY DUAL MONITOR v6.0.0
+CREALITY DUAL MONITOR v7.0.0
 
-O QUE TEM:
-- Duas cameras simultaneas usando proxy local.
-- Icone na bandeja do Windows e inicializacao com o Windows.
-- Botao "Verificar atualizacoes" no painel e opcao no menu da bandeja.
-- Atualizador consulta releases publicas do GitHub.
-- Download do pacote oficial e verificacao SHA-256 antes da instalacao.
-- Atualizacao dos executaveis com backup e rollback em caso de erro.
+NOVIDADES:
+- Duas cameras simultaneas, sem alterar o proxy funcional.
+- Temperatura atual e alvo do bico e da mesa.
+- Status da impressora e nome do arquivo atual.
+- Progresso reportado pelo firmware.
+- Tempo decorrido e restante quando disponibilizados pelo firmware.
+- Indicador de conexao individual.
+- Comparativo entre Ender 3 V3 KE e K1C.
+- Notificacoes do Windows para conclusao, falha, cancelamento e desconexao.
+- Atualizador automatico do GitHub preservado.
+
+PROTOCOLO:
+- Firmware original Creality OS: WebSocket local na porta 9999.
+- O protocolo nao e formalmente documentado e pode variar com o firmware.
+- O tempo restante so e exibido quando a impressora o informa.
+- O aplicativo nao estima tempo restante usando apenas a porcentagem.
+
+PUBLICAR:
+1. Abra Actions no repositorio.
+2. Execute Build and publish Windows release.
+3. Informe v7.0.0.
+4. Aguarde a release ser publicada.
+5. No app instalado, clique em Verificar atualizacoes.
 
 REPOSITORIO:
 https://github.com/iTankull/creality-dual-monitor
-
-INSTALACAO INICIAL DA V6:
-1. Baixe CrealityDualMonitor-Windows.zip na secao Releases do GitHub.
-2. Extraia todo o conteudo para uma pasta.
-3. Execute INSTALAR-V6.bat.
-4. A instalacao substitui os executaveis antigos, preserva o atalho de inicializacao e inicia o app.
-
-O ATUALIZADOR:
-- Clique em "Verificar atualizacoes" no painel ou use o menu do icone na bandeja.
-- Se houver uma versao nova, confirme a instalacao.
-- O atualizador baixa o ZIP da release, valida o checksum, fecha o app, substitui os executaveis e reinicia o app.
-
-PUBLICAR UMA NOVA VERSAO:
-1. Abra a aba Actions do repositorio.
-2. Execute "Build and publish Windows release".
-3. Informe a tag da versao, por exemplo v6.0.1.
-4. O workflow compila os executaveis, gera o ZIP, calcula SHA-256 e publica a release.
-5. Os aplicativos instalados detectarao a nova versao no proximo comando de verificacao.
-
-BUILD LOCAL:
-Execute COMPILAR-E-INSTALAR.bat em Windows 10/11 com Python 3 instalado.
