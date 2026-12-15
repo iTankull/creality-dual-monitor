@@ -14,11 +14,12 @@ PRINTERS = {
 }
 
 class Handler(SimpleHTTPRequestHandler):
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, monitor_hub=None, **kwargs):
+        self.monitor_hub = monitor_hub
         super().__init__(*args, directory=str(BASE), **kwargs)
 
     def _json(self, status, payload):
-        body = json.dumps(payload).encode("utf-8")
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
@@ -42,6 +43,12 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/api/version":
             self._json(200, {"version": APP_VERSION})
+            return
+        if self.path == "/api/status":
+            if not self.monitor_hub:
+                self._json(503, {"ok": False, "message": "Monitor de impressoras não iniciado."})
+                return
+            self._json(200, {"printers": self.monitor_hub.snapshot()})
             return
         if self.path.startswith("/stream/"):
             key = self.path.split("/stream/", 1)[1].split("?", 1)[0]
@@ -93,5 +100,7 @@ class Handler(SimpleHTTPRequestHandler):
     def log_message(self, fmt, *args):
         pass
 
-def create_server():
-    return ThreadingHTTPServer(("127.0.0.1", 8765), Handler)
+def create_server(monitor_hub=None):
+    def handler(*args, **kwargs):
+        Handler(*args, monitor_hub=monitor_hub, **kwargs)
+    return ThreadingHTTPServer(("127.0.0.1", 8765), handler)
