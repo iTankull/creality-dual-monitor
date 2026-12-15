@@ -9,6 +9,44 @@
 .footer{color:#71819b;text-align:center;font-size:10px;margin-top:17px}.fullscreen{position:fixed;inset:0;z-index:10;background:#05080f;padding:12px;display:grid;place-items:center}.fullscreen img{max-width:100%;max-height:100%;object-fit:contain}.fullscreen .close{position:absolute;top:15px;right:15px;z-index:2}
 @media(max-width:850px){.telemetry{grid-template-columns:repeat(2,minmax(0,1fr))}.top{align-items:flex-start;flex-direction:column}.actions{width:100%}}
 @media(max-width:650px){.grid{grid-template-columns:1fr}.compare-grid{grid-template-columns:1fr 1fr}.compare-cell.label{grid-column:1/-1;padding-bottom:2px;border-bottom:0}.compare-cell.value{padding-top:2px}.wrap{padding-top:15px}}
+
+/* v7.1 green theme, inspired by the user's ChatGPT reference */
+:root{
+ color-scheme:dark;
+ --bg:#030906;--panel:#08130c;--line:#1b3b26;--muted:#91aa98;
+ --text:#e2f5e7;--blue:#19df68;--green:#20e875;--red:#ff737d;--amber:#e9c66b;
+}
+body{
+ background:radial-gradient(ellipse at 50% -18%,#0b2c16 0,transparent 48%),var(--bg);
+ color:var(--text);
+}
+.mark{background:linear-gradient(145deg,#08752f,#06451f);color:#caffd8}
+.eyebrow{color:#8fcea1}
+.btn{background:#0b1b10;color:var(--text);border-color:#285437}
+.btn:hover{border-color:#35a85c;background:#102719}
+.btn.primary{background:#087c35;border-color:#087c35;color:#edfff1}
+.card{background:linear-gradient(180deg,#0b1a10,#071109);border-color:var(--line);box-shadow:0 12px 34px #0007}
+.printer-icon{background:#102b19;color:#b9f4c8}
+.status.ok{color:#8ce9a8}
+.status.ok .dot{background:var(--green);box-shadow:0 0 9px #20e87577}
+.screen{background:#020603}
+.placeholder{color:#8ba391;background:radial-gradient(ellipse,#102719,#030906 70%)}
+.placeholder strong{color:#d8f6df}
+.metric{background:#07130b;border-color:#1b3b26}
+.metric-label{color:#91ad98}
+.metric-sub{color:#829b89}
+.progress-head{color:#b6d4bd}
+.bar{background:#193321}
+.bar>i{background:linear-gradient(90deg,#087c35,#20e875)}
+.mini{border-color:#285437;background:#0b1b10;color:#dff8e5}
+.mini:hover{border-color:#35a85c;background:#102719}
+.compare{background:#08130c;border-color:var(--line)}
+.compare-cell{border-bottom-color:#1b3b26}
+.compare-cell.head{color:#b6d4bd}
+.compare-cell.label{color:#91ad98}
+.endpoint{color:#829b89}
+.footer{color:#66816e}
+.fullscreen{background:#020603}
 </style></head><body><main class="wrap">
 <header class="top"><div class="brand"><div class="mark">▦</div><div><div class="eyebrow">Local 3D printer dashboard</div><div class="title">Creality Dual Monitor</div><div class="sub">Duas impressoras, câmeras e telemetria em tempo real.</div></div></div><div class="actions"><button class="btn" id="refreshAll">↻ Atualizar câmeras</button><button class="btn primary" id="fullscreenAll">⛶ Tela cheia</button><button class="btn" id="checkUpdates">Verificar atualizações</button></div></header>
 <section class="grid">
