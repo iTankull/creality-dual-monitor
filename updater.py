@@ -56,14 +56,18 @@ try {{
     if (Test-Path $UpdaterBackup) {{ Remove-Item -Force $UpdaterBackup }}
     if (Test-Path $App) {{ Copy-Item -Force $App $AppBackup }}
     if (Test-Path $Updater) {{ Copy-Item -Force $Updater $UpdaterBackup }}
-    try {{
-        Copy-Item -Force $NewApp $App
-        Copy-Item -Force $NewUpdater $Updater
-    }} catch {{
-        if (Test-Path $AppBackup) {{ Copy-Item -Force $AppBackup $App }}
-        if (Test-Path $UpdaterBackup) {{ Copy-Item -Force $UpdaterBackup $Updater }}
-        throw
+    $Installed = $false
+    $Deadline = (Get-Date).AddSeconds(45)
+    while ((Get-Date) -lt $Deadline -and -not $Installed) {{
+        try {{
+            Copy-Item -Force $NewApp $App
+            Copy-Item -Force $NewUpdater $Updater
+            $Installed = $true
+        }} catch {{
+            Start-Sleep -Seconds 1
+        }}
     }}
+    if (-not $Installed) {{ throw 'O Windows manteve um executavel bloqueado. Tente novamente.' }}
     Start-Process -FilePath $App -WorkingDirectory $InstallDir
     Remove-Item -Force $AppBackup,$UpdaterBackup -ErrorAction SilentlyContinue
 }} catch {{
