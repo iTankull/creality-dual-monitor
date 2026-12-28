@@ -6,8 +6,8 @@ from datetime import datetime, timezone
 from websocket import WebSocketApp
 
 PRINTERS = {
-    "ke": {"name": "Ender 3 V3 KE", "ip": "192.168.15.4"},
-    "k1c": {"name": "Creality K1C", "ip": "192.168.15.6"},
+    "ke": {"name": "Ender 3 V3 KE", "ip": "192.168.15.6"},
+    "k1c": {"name": "Creality K1C", "ip": "192.168.15.7"},
 }
 
 def first(data, *keys):
