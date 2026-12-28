@@ -9,8 +9,8 @@ BASE = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 APP_EXE = Path(sys.executable).resolve()
 UPDATER = APP_EXE.with_name("CrealityDualMonitorUpdater.exe") if getattr(sys, "frozen", False) else Path(__file__).resolve().parent / "dist" / "CrealityDualMonitorUpdater.exe"
 PRINTERS = {
-    "ke": "http://192.168.15.4:8080/?action=stream",
-    "k1c": "http://192.168.15.6:8080/?action=stream",
+    "ke": "http://192.168.15.6:8080/?action=stream",
+    "k1c": "http://192.168.15.7:8080/?action=stream",
 }
 
 class Handler(SimpleHTTPRequestHandler):
